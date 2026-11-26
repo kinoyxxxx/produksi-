@@ -1,0 +1,57 @@
+name: render-test
+
+# Uji route render Fun Live long-form di GitHub Actions.
+# Picu manual: tab Actions -> render-test -> Run workflow.
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Catat waktu mulai
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
+
+      - name: Install font dari repo (Anton + Poppins)
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cp assets/fonts/*.ttf ~/.local/share/fonts/
+          fc-cache -f
+          fc-list | grep -iE "anton|poppins" || true
+
+      - name: Render uji (rantai produksi skala kecil)
+        run: python3 render_test.py
+
+      - name: Ringkasan
+        if: always()
+        run: |
+          {
+            echo "## Fun Live — render test"
+            echo ""
+            echo '```'
+            cat output/render-log.txt 2>/dev/null || echo "(log tidak ada)"
+            echo '```'
+            echo ""
+            echo "- Job wall time: $(( $(date +%s) - JOB_START )) detik"
+            ls -la output/ 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact (MP4 hasil + log + still)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: funlive-render-test
+          path: output/
+          if-no-files-found: warn
+          retention-days: 14

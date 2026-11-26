@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Poppins ExtraBold,88,&HFFFFFF,&HFFFFFF,&H000000,&H000000,-1,0,0,0,100,100,0,0,1,8,0,2,60,60,110,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.00,0:00:03.70,Default,,0,0,0,,{\1c&HFFFFFF&}{\1c&H00FFFF&}UJI{\1c&HFFFFFF&}
+Dialogue: 0,0:00:03.70,0:00:04.40,Default,,0,0,0,,{\1c&HFFFFFF&}UJI {\1c&H00FFFF&}RENDER{\1c&HFFFFFF&}
+Dialogue: 0,0:00:04.40,0:00:05.20,Default,,0,0,0,,{\1c&HFFFFFF&}UJI RENDER {\1c&H00FFFF&}GITHUB{\1c&HFFFFFF&}
+Dialogue: 0,0:00:05.20,0:00:06.20,Default,,0,0,0,,{\1c&HFFFFFF&}UJI RENDER GITHUB {\1c&H00FFFF&}ACTIONS{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.00,0:00:10.80,Default,,0,0,0,,{\1c&HFFFFFF&}{\1c&H00FFFF&}Rantai{\1c&HFFFFFF&}
+Dialogue: 0,0:00:10.80,0:00:11.60,Default,,0,0,0,,{\1c&HFFFFFF&}Rantai {\1c&H00FFFF&}render{\1c&HFFFFFF&}
+Dialogue: 0,0:00:11.60,0:00:12.50,Default,,0,0,0,,{\1c&HFFFFFF&}Rantai render {\1c&H00FFFF&}sama{\1c&HFFFFFF&}
+Dialogue: 0,0:00:12.50,0:00:13.60,Default,,0,0,0,,{\1c&HFFFFFF&}Rantai render sama {\1c&H00FFFF&}seperti{\1c&HFFFFFF&}
+Dialogue: 0,0:00:13.60,0:00:14.80,Default,,0,0,0,,{\1c&HFFFFFF&}Rantai render sama seperti {\1c&H00FFFF&}produksi{\1c&HFFFFFF&}
+Dialogue: 0,0:00:20.00,0:00:20.90,Default,,0,0,0,,{\1c&HFFFFFF&}{\1c&H00FFFF&}LUT{\1c&HFFFFFF&}
+Dialogue: 0,0:00:20.90,0:00:21.80,Default,,0,0,0,,{\1c&HFFFFFF&}LUT {\1c&H00FFFF&}subtitle{\1c&HFFFFFF&}
+Dialogue: 0,0:00:21.80,0:00:22.70,Default,,0,0,0,,{\1c&HFFFFFF&}LUT subtitle {\1c&H00FFFF&}dan{\1c&HFFFFFF&}
+Dialogue: 0,0:00:22.70,0:00:23.80,Default,,0,0,0,,{\1c&HFFFFFF&}LUT subtitle dan {\1c&H00FFFF&}crossfade{\1c&HFFFFFF&}
+Dialogue: 0,0:00:23.80,0:00:25.20,Default,,0,0,0,,{\1c&HFFFFFF&}LUT subtitle dan crossfade {\1c&H00FFFF&}terbukti{\1c&HFFFFFF&}
+Dialogue: 0,0:00:25.20,0:00:26.40,Default,,0,0,0,,{\1c&HFFFFFF&}LUT subtitle dan crossfade terbukti {\1c&H00FFFF&}jalan{\1c&HFFFFFF&}

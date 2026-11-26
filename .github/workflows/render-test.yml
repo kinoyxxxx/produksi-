@@ -5,6 +5,9 @@ name: render-test
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -55,3 +58,18 @@ jobs:
           path: output/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Kirim hasil ke branch hasil-render (agar bisa diambil balik via git)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/hasil
+          cp output/funlive-render-test.mp4 output/probe.json output/render-log.txt output/still-03s.jpg output/still-14s.jpg /tmp/hasil/ 2>/dev/null || true
+          cd /tmp/hasil
+          git init -b hasil-render
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git add -A
+          git commit -m "hasil render test $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" hasil-render
